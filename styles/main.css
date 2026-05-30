@@ -873,6 +873,11 @@ body::before {
   border-left-color: transparent;
 }
 
+/* Mobile overlay backdrop (hidden / unused on desktop) */
+.sidebar-backdrop {
+  display: none;
+}
+
 .sidebar h2 {
   font-size: 11px;
   font-weight: 600;
@@ -1474,4 +1479,73 @@ body::before {
   opacity: 0.9;
   transform: rotate(3deg);
   box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   RESPONSIVE / MOBILE
+   ============================================ */
+@media (max-width: 768px) {
+  .kanban {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  /* The sidebar becomes an off-canvas overlay drawer so it no longer
+     squeezes or overlaps the board on small screens. It slides in from
+     the right when opened with the header toggle and tucks away off-screen
+     when closed, leaving the full width to the content. */
+  .sidebar {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+    width: min(320px, 85vw);
+    max-width: 85vw;
+    z-index: 100;
+    box-shadow: var(--shadow-lg);
+    opacity: 1;
+    transform: translateX(0);
+    transition: transform var(--transition-slow);
+  }
+
+  .sidebar[data-collapsed="true"] {
+    /* Keep its width so the slide animation works; just move it off-screen. */
+    width: min(320px, 85vw);
+    opacity: 1;
+    transform: translateX(100%);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition);
+  }
+
+  .sidebar-backdrop.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Tighten the header so it doesn't crowd on narrow phone widths */
+  .titlebar {
+    padding: 0 12px;
+  }
+
+  .header-center {
+    max-width: none;
+  }
+
+  .keyboard-hint {
+    display: none;
+  }
 }
